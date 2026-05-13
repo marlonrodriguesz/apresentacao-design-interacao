@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação - Projeto de Design de Interação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f4c81; 
+            --secondary: #00c49f; 
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg-gradient);
+            color: var(--text-dark); 
+            height: 100vh;
+            overflow: hidden; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: #cbd5e1;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        
+        .slider { 
+            position: relative; 
+            flex-grow: 1;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+
+        
+        .slide { 
+            position: absolute; 
+            opacity: 0; 
+            visibility: hidden;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); 
+            width: 90%; 
+            max-width: 1100px; 
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 60px; 
+            border-radius: 24px; 
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1); 
+            transform: translateY(40px) scale(0.95);
+        }
+
+        .slide.active { 
+            opacity: 1; 
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            z-index: 10; 
+        }
+
+        
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+        
+        h1 { 
+            color: var(--primary); 
+            font-size: 3rem; 
+            margin-bottom: 10px; 
+            text-align: center;
+            letter-spacing: -1px;
+        }
+
+        h2 { 
+            color: var(--primary); 
+            font-size: 2.2rem; 
+            margin-bottom: 30px; 
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 40px;
+        }
+
+        p { font-size: 1.25rem; line-height: 1.7; margin-bottom: 20px; color: var(--text-light); }
+        
+        
+        ul { list-style: none; margin-top: 20px; }
+        ul li { 
+            font-size: 1.2rem; 
+            line-height: 1.6; 
+            margin-bottom: 20px; 
+            padding-left: 35px;
+            position: relative;
+            color: var(--text-dark);
+        }
+        ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: #ffffff;
+            background: var(--secondary);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+       
+        .prototype-grid { 
+            display: flex; 
+            justify-content: space-between; 
+            gap: 20px; 
+            margin-top: 30px; 
+        }
+        
+        .mockup {
+            position: relative;
+            border: 8px solid #1e293b;
+            border-radius: 24px;
+            background: #000;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: transform 0.4s ease;
+            overflow: hidden;
+            width: 23%;
+            aspect-ratio: 9/19;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mockup:hover {
+            transform: translateY(-10px);
+        }
+
+        .mockup img { 
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+      
+        .controls { 
+            position: fixed; 
+            bottom: 40px; 
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex; 
+            gap: 20px; 
+            z-index: 20; 
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        button { 
+            padding: 12px 35px; 
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem; 
+            cursor: pointer; 
+            border: none; 
+            background: var(--primary); 
+            color: white; 
+            border-radius: 30px; 
+            font-weight: 600;
+            transition: all 0.3s; 
+        }
+        
+        button:hover:not(:disabled) { 
+            background: #09365e; 
+            transform: scale(1.05); 
+        }
+        
+        button:disabled { 
+            background: #e2e8f0; 
+            color: #94a3b8;
+            cursor: not-allowed; 
+        }
+
+        .slide.active h2, .slide.active p, .slide.active ul li, .slide.active .mockup {
+            animation: fadeUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .slide.active p { animation-delay: 0.1s; }
+        .slide.active ul li:nth-child(1) { animation-delay: 0.2s; }
+        .slide.active ul li:nth-child(2) { animation-delay: 0.3s; }
+        .slide.active ul li:nth-child(3) { animation-delay: 0.4s; }
+        
+        .slide.active .mockup:nth-child(1) { animation-delay: 0.2s; }
+        .slide.active .mockup:nth-child(2) { animation-delay: 0.3s; }
+        .slide.active .mockup:nth-child(3) { animation-delay: 0.4s; }
+        .slide.active .mockup:nth-child(4) { animation-delay: 0.5s; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .prototype-grid { flex-wrap: wrap; justify-content: center; }
+            .mockup { width: 45%; margin-bottom: 15px; }
+            .slide { padding: 40px 30px; }
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="slider">
+    
+    <div class="slide active">
+        <p class="subtitle" style="margin-bottom: 10px; color: var(--text-light);">Centro Universitário Dom Helder</p>
+        <h1>Projeto de Design de Interação</h1>
+        <p class="subtitle" style="font-size: 1.8rem;">Assistente Guiado para Envio de Exames Médicos em Telemedicina</p>
+        <div style="text-align: center; margin-top: 60px;">
+            <p style="font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--text-dark);">
+                Apresentador: Marlon Daniel da Costa Rodrigues
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2>O Problema Identificado</h2>
+        <p>A telemedicina democratizou o acesso à saúde, mas trouxe barreiras tecnológicas severas para pacientes com menor letramento digital, sobrecarregando o suporte técnico.</p>
+        <ul>
+            <li><strong>Interface Confusa:</strong> O uso de ícones genéricos (como o clipe de papel) dificulta o entendimento de pacientes leigos no momento da consulta.</li>
+            <li><strong>Falta de Prevenção de Erros:</strong> Pacientes frequentemente enviam fotos borradas, tremidas ou arquivos corrompidos.</li>
+            <li><strong>Ansiedade Tecnológica:</strong> A falta de feedback do sistema gera insegurança, forçando o paciente a interromper o atendimento para pedir ajuda ao TI.</li>
+        </ul>
+    </div>
+
+    <div class="slide">
+        <h2>Público-Alvo e Persona</h2>
+        <p>Para basear nossas decisões de design na realidade, definimos nossa persona primária focada nas dores reais do suporte técnico:</p>
+        <div style="background: rgba(241, 245, 249, 0.8); padding: 25px; border-radius: 16px; border-left: 5px solid var(--primary); margin-top: 20px;">
+            <h3 style="color: var(--primary); margin-bottom: 10px;">Dona Maria de Fátima, 68 anos</h3>
+            <p style="margin-bottom: 0; color: var(--text-dark); font-size: 1.1rem;">
+                <strong>Contexto:</strong> Usa o smartphone apenas para o básico, mas tem muito receio de "clicar no botão errado".<br><br>
+                <strong>A Dor:</strong> Durante a consulta de vídeo, precisa enviar a foto de uma receita. A mão treme, a foto fica ilegível e ela não entende se o médico recebeu. Frustrada, liga para o suporte técnico.
+            </p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2>A Solução Proposta</h2>
+        <p>Desenvolvemos um <strong>Assistente Guiado (Wizard)</strong> que transforma o envio de exames em um passo a passo visual e seguro, amplamente baseado nas Heurísticas de Nielsen:</p>
+        <ul>
+            <li><strong>Reconhecimento (Heurística 6):</strong> Substituímos ícones escondidos por botões grandes com textos explícitos (ex: "Tirar Foto do Exame").</li>
+            <li><strong>Prevenção de Erros (Heurística 5):</strong> Implementamos uma máscara verde na câmera que obriga fisicamente o usuário a enquadrar o papel antes de fotografar.</li>
+            <li><strong>Visibilidade do Status (Heurística 1):</strong> Desenhamos uma tela final de sucesso clara e reconfortante, oferecendo alívio cognitivo imediato.</li>
+        </ul>
+    </div>
+
+    <div class="slide" style="max-width: 1200px;">
+        <h2 style="margin-bottom: 10px;">Protótipo de Alta Fidelidade</h2>
+        <p style="text-align: center; font-size: 1.1rem; margin-bottom: 10px;">A jornada redesenhada para garantir acessibilidade e redução de chamados técnicos.</p>
+        
+        <div class="prototype-grid">
+            <div class="mockup">
+                <img src="tela1.jpeg" alt="Gatilho">
+            </div>
+            <div class="mockup">
+                <img src="tela2.jpeg" alt="Seleção">
+            </div>
+            <div class="mockup">
+                <img src="tela3.jpeg" alt="Câmera">
+            </div>
+            <div class="mockup">
+                <img src="tela4.jpeg" alt="Sucesso">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2>Avaliação e Conclusão</h2>
+        <p>Os testes de usabilidade utilizando o método <em>Think Aloud</em> comprovaram a eficácia da nova interface:</p>
+        <ul>
+            <li><strong>Redução de Tempo:</strong> A conclusão da tarefa caiu de vários minutos de hesitação para apenas alguns segundos.</li>
+            <li><strong>Zero Erros Visuais:</strong> A máscara de alinhamento na câmera eliminou completamente o envio de imagens desfocadas durante o teste.</li>
+            <li><strong>Impacto Real:</strong> Concluímos que o Design de Interação não é estética. Ele devolve a autonomia ao paciente e resolve gargalos operacionais críticos do setor de suporte técnico.</li>
+        </ul>
+        <div style="text-align: center; margin-top: 40px;">
+            <h3 style="color: var(--secondary); font-size: 2rem;">Obrigado!</h3>
+        </div>
+    </div>
+
+</div>
+
+<div class="controls">
+    <button id="prevBtn" onclick="mudarSlide(-1)" disabled>← Anterior</button>
+    <button id="nextBtn" onclick="mudarSlide(1)">Próximo →</button>
+</div>
+
+<script>
+    let slideAtual = 0;
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressBar = document.getElementById('progressBar');
+
+    function atualizarInterface() {
+        
+        prevBtn.disabled = slideAtual === 0;
+        nextBtn.disabled = slideAtual === slides.length - 1;
+        
+        
+        const progresso = ((slideAtual) / (slides.length - 1)) * 100;
+        progressBar.style.width = progresso + '%';
+    }
+
+    function mudarSlide(direcao) {
+        slides[slideAtual].classList.remove('active');
+        slideAtual += direcao;
+        
+        if(slideAtual < 0) slideAtual = 0;
+        if(slideAtual >= slides.length) slideAtual = slides.length - 1;
+        
+        slides[slideAtual].classList.add('active');
+        atualizarInterface();
+    }
+
+    
+    atualizarInterface();
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'ArrowRight') {
+            if (slideAtual < slides.length - 1) mudarSlide(1);
+        } else if (event.key === 'ArrowLeft') {
+            if (slideAtual > 0) mudarSlide(-1);
+        }
+    });
+</script>
+
+</body>
+</html>
